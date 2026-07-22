@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Budget Buddy home">
+      <span class="brand-mark">$</span>
+      <span>Budget Buddy</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#tracker">Tracker</a>
+      <a href="#goal">Goal</a>
+      <a href="#alerts">Alerts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-art jar-scene" aria-hidden="true">
+        <div class="jar-lid"></div>
+        <div class="coin-jar">
+          <div class="jar-shine"></div>
+          <div class="jar-fill" id="jarFill"></div>
+          <div class="jar-coins" id="jarCoins"></div>
+          <div class="jar-tape">
+            <span id="jarPercent">0%</span>
+            <small>saved</small>
+          </div>
+        </div>
+        <span class="loose-coin loose-coin-one"></span>
+        <span class="loose-coin loose-coin-two"></span>
+        <span class="loose-coin loose-coin-three"></span>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Fun saving for kids</p>
+        <h1>Track spending, see what you owe, and grow your goal.</h1>
+        <p>Budget Buddy makes money feel like a game: add transactions, keep subscriptions in sight, get friendly reminders, and watch your savings bar fill up.</p>
+        <a class="use-button" href="#tracker">Use</a>
+      </div>
+    </section>
+
+    <section class="dashboard" id="tracker" aria-label="Budget tracker">
+      <div class="summary-strip" aria-label="Budget summary">
+        <article>
+          <span>Saved</span>
+          <strong id="savedTotal">$0</strong>
+        </article>
+        <article>
+          <span>Spent</span>
+          <strong id="spentTotal">$0</strong>
+        </article>
+        <article>
+          <span>Still Owe</span>
+          <strong id="owedTotal">$0</strong>
+        </article>
+      </div>
+
+      <div class="tracker-grid">
+        <section class="panel action-panel" aria-labelledby="add-title">
+          <div class="panel-heading">
+            <h2 id="add-title">Add Money Move</h2>
+            <span class="spark">+1</span>
+          </div>
+          <form id="transactionForm">
+            <label>
+              Name
+              <input id="nameInput" type="text" required>
+            </label>
+            <label>
+              Amount
+              <input id="amountInput" type="number" min="1" step="1" required>
+            </label>
+            <label>
+              Type
+              <select id="typeInput">
+                <option value="spent">Spent</option>
+                <option value="saved">Saved</option>
+                <option value="owed">Owe</option>
+              </select>
+            </label>
+            <button type="submit">Add</button>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="transactions-title">
+          <div class="panel-heading">
+            <h2 id="transactions-title">Transactions</h2>
+            <button class="small-button" id="clearTransactions" type="button">Reset</button>
+          </div>
+          <ul class="money-list" id="transactionList" aria-live="polite"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="subs-title">
+          <div class="panel-heading">
+            <h2 id="subs-title">Subscriptions</h2>
+            <span class="pill" id="subscriptionTotal">$0 monthly</span>
+          </div>
+          <form class="mini-form" id="subscriptionForm">
+            <label>
+              Name
+              <input id="subscriptionName" type="text" required>
+            </label>
+            <label>
+              Amount
+              <input id="subscriptionAmount" type="number" min="1" step="1" required>
+            </label>
+            <label>
+              Renews
+              <input id="subscriptionRenewal" type="text" required>
+            </label>
+            <button type="submit">Add Subscription</button>
+          </form>
+          <ul class="money-list" id="subscriptionList"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="owed-title">
+          <div class="panel-heading">
+            <h2 id="owed-title">What I Owe</h2>
+            <span class="pill warm">Pay soon</span>
+          </div>
+          <ul class="money-list" id="owedList"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="goal-band" id="goal" aria-labelledby="goal-title">
+      <div>
+        <p class="eyebrow">Progress</p>
+        <h2 id="goal-title">Savings Goal</h2>
+        <p>Pick a goal, add saved money, and watch the bar climb toward the prize.</p>
+      </div>
+      <div class="goal-tool">
+        <label>
+          Goal name
+          <input id="goalName" type="text">
+        </label>
+        <label>
+          Goal amount
+          <input id="goalAmount" type="number" min="1">
+        </label>
+        <div class="progress-wrap">
+          <div class="progress-info">
+            <strong id="goalLabel">No goal set</strong>
+            <span id="goalPercent">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p id="goalMessage">$0 saved</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alerts" id="alerts" aria-labelledby="alerts-title">
+      <div>
+        <p class="eyebrow">Notifications</p>
+        <h2 id="alerts-title">Friendly reminders</h2>
+      </div>
+      <div class="alert-row" id="alertRow" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
